@@ -28,9 +28,7 @@ fn mark_dependents(next_dep: i64[8]&, node_count: i64, start_node: i64) -> Recal
     var steps: i64 = 0;
     while cur >= 0 {
         steps += 1;
-        if steps > node_count {
-            return RecalcResult { ok: false, rc: 2, .. };
-        }
+        if steps > node_count { return RecalcResult { ok: false, rc: 2, .. }; }
         if !core::bit_on(mask, cur) {
             mask += core::bit_val(cur);
             count += 1;

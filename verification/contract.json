@@ -2,7 +2,7 @@
   "scope": "电子表格增量重算依赖图传播器，沿有向依赖链标记脏单元格并检测循环引用（`#REF! CYCLE`）。",
   "domain": "节点依赖链、起点单元格与环路开关共 36 组增量重算传播验证。",
   "mutant": [
-    "    if steps > node_count {",
-    "    if steps > 100 {"
+    "        if steps > node_count { return RecalcResult { ok: false, rc: 2, .. }; }",
+    "        if steps > node_count { return RecalcResult { ok: true, rc: 0, dirty_mask: mask, dirty_count: count }; }"
   ]
 }
