@@ -1,4 +1,4 @@
-namespace core;
+namespace office_recalc_core;
 
 fn bit_val(idx: i64) -> i64 {
     var b: i64 = 1;

@@ -1,7 +1,7 @@
 namespace office_recalc;
 
 import std;
-import .internal.core;
+import .internal.office_recalc_core;
 
 struct RecalcResult {
     ok:          bool = false,
@@ -29,8 +29,8 @@ fn mark_dependents(next_dep: i64[8]&, node_count: i64, start_node: i64) -> Recal
     while cur >= 0 {
         steps += 1;
         if steps > node_count { return RecalcResult { ok: false, rc: 2, .. }; }
-        if !core::bit_on(mask, cur) {
-            mask += core::bit_val(cur);
+        if !office_recalc_core::bit_on(mask, cur) {
+            mask += office_recalc_core::bit_val(cur);
             count += 1;
         }
         let nxt = next_dep[cur];
