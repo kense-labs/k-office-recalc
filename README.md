@@ -1,6 +1,6 @@
 # k-office-recalc
 
-K1389 · 增量重算依赖 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1389 · 增量重算依赖 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 电子表格增量重算依赖图传播器，沿有向依赖链标记脏单元格并检测循环引用（`#REF! CYCLE`）。
 
@@ -11,7 +11,7 @@ K1389 · 增量重算依赖 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import office_recalc;`：
 
 ```sh
-k add kense-labs/k-office-recalc --version "^0.1.0"
+k add kense-labs/k-office-recalc --version "^0.1.1"
 k lock
 k audit
 ```
