@@ -10,7 +10,7 @@ struct RecalcResult {
     dirty_count: i64  = 0,
 }
 
-fn recalc_diagnostic(rc: i64) -> const u8[:] {
+inline fn recalc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_cell_node"; }
     if rc == 2 { return "circular_formula_reference"; }
@@ -18,7 +18,7 @@ fn recalc_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // next_dep[i] = dependent cell index or -1 if terminal
-fn mark_dependents(next_dep: i64[8]&, node_count: i64, start_node: i64) -> RecalcResult {
+inline fn mark_dependents(next_dep: i64[8]&, node_count: i64, start_node: i64) -> RecalcResult {
     if node_count <= 0 || node_count > 8 || start_node < 0 || start_node >= node_count {
         return RecalcResult { ok: false, rc: 1, .. };
     }
@@ -33,7 +33,7 @@ fn mark_dependents(next_dep: i64[8]&, node_count: i64, start_node: i64) -> Recal
             mask += office_recalc_core::bit_val(cur);
             count += 1;
         }
-        let nxt = next_dep[cur];
+        let nxt = next_dep[cur & 7];
         if nxt >= node_count {
             return RecalcResult { ok: false, rc: 1, .. };
         }
